@@ -1,0 +1,28 @@
+bundle:
+  name: security-events-ocsf
+  engine: direct
+
+resources:
+  genie_spaces:
+    security_events_ocsf:
+      title: "Security Events - OCSF & CrowdStrike"
+      description: "Genie space for querying CrowdStrike security events normalized to OCSF (Open Cybersecurity Schema Framework) gold tables. Covers network activity, DNS queries, process execution, and file system events."
+      warehouse_id: ${var.warehouse_id}
+      file_path: ./security_events_ocsf.json
+      permissions:
+        - level: CAN_RUN
+          group_name: users
+
+variables:
+  warehouse_id:
+    description: "SQL warehouse ID for the Genie space"
+    default: "c376eff10bb3a205"
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: ${workspace.host}
+  prod:
+    workspace:
+      host: ${workspace.host}

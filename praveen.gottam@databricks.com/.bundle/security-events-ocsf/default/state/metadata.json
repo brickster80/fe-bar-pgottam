@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "security-events-ocsf",
+      "target": "default",
+      "git": {
+        "branch": "main",
+        "origin_url": "git@github.com:brickster80/recording.git",
+        "commit": "e165d97bf8bc06e661cb99393acccfccb60062af",
+        "bundle_root_path": "ai-dev-kit/security-events-ocsf"
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/Users/praveen.gottam@databricks.com/.bundle/security-events-ocsf/default/files"
+    },
+    "resources": {},
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

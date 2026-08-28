@@ -1,0 +1,58 @@
+{
+  "config": {
+    "sample_questions": [
+      {
+        "question_text": "Show process executions mapped to Remote Access Software (T1219)"
+      },
+      {
+        "question_text": "What network connections were made to non-standard ports?"
+      },
+      {
+        "question_text": "Which devices have the most file activity involving hidden artifacts?"
+      },
+      {
+        "question_text": "Show all DNS queries to suspicious or external domains in the last 7 days"
+      },
+      {
+        "question_text": "What are the top MITRE ATT&CK techniques detected in process activity?"
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "table_name": "promachworkshop_catalog.events.crowdstrike_raw_events",
+        "columns": []
+      },
+      {
+        "table_name": "promachworkshop_catalog.events.ocsf_network_activity",
+        "columns": []
+      },
+      {
+        "table_name": "promachworkshop_catalog.events.ocsf_dns_activity",
+        "columns": []
+      },
+      {
+        "table_name": "promachworkshop_catalog.events.ocsf_process_activity",
+        "columns": []
+      },
+      {
+        "table_name": "promachworkshop_catalog.events.ocsf_file_activity",
+        "columns": []
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "instruction": "This space contains CrowdStrike Falcon EDR events normalized to the Open Cybersecurity Schema Framework (OCSF). The bronze table (crowdstrike_raw_events) has raw events with 210 columns. The gold tables map events to OCSF classes: ocsf_network_activity (class 4001), ocsf_dns_activity (class 4003), ocsf_process_activity (class 1007), ocsf_file_activity (class 1001)."
+      },
+      {
+        "instruction": "activity_id values: For network - 1=Connect, 2=Listen, 3=Receive, 6=Bind. For process - 1=Launch, 2=Terminate, 99=Other. For file - 1=Create. For DNS - 1=Query."
+      },
+      {
+        "instruction": "device_agent_id is the CrowdStrike agent ID (aid). device_org_uid is the customer ID (cid). device_os_name maps to event_platform (Mac, Win, Linux)."
+      }
+    ]
+  }
+}

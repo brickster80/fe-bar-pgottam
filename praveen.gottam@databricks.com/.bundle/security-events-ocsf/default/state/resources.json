@@ -1,0 +1,40 @@
+{
+ "state_version": 2,
+ "cli_version": "1.3.0",
+ "lineage": "0b981b04-bd4d-4a1b-9e68-98956da43442",
+ "serial": 1,
+ "state": {
+  "resources.apps.app": {
+   "__id__": "security-events-ocsf",
+   "state": {
+    "description": "Dashboard of OCSF security events (CrowdStrike) with Genie chat",
+    "lifecycle": {
+     "started": true
+    },
+    "name": "security-events-ocsf",
+    "resources": [
+     {
+      "genie_space": {
+       "name": "Security Events - OCSF \u0026 CrowdStrike",
+       "permission": "CAN_RUN",
+       "space_id": "01f1a30dafba19e097aa32d3bdbbe1c6"
+      },
+      "name": "genie-space"
+     },
+     {
+      "name": "postgres",
+      "postgres": {
+       "branch": "projects/security-events-ocsf/branches/production",
+       "database": "projects/security-events-ocsf/branches/production/databases/databricks-postgres",
+       "permission": "CAN_CONNECT_AND_CREATE"
+      }
+     }
+    ],
+    "source_code_path": "/Workspace/Users/praveen.gottam@databricks.com/.bundle/security-events-ocsf/default/files",
+    "user_api_scopes": [
+     "dashboards.genie"
+    ]
+   }
+  }
+ }
+}
